@@ -16,6 +16,22 @@ class Application(tkinter.Frame):
         quit_btn['command'] = self.root.destroy
         quit_btn.pack(side='bottom')
 
+        self.text_box = tkinter.Entry(self)
+        self.text_box['width'] = 10
+        self.text_box.pack()
+
+        submit_btn = tkinter.Button(self)
+        submit_btn['text'] = '実行'
+        submit_btn['command'] = self.input_handler
+        submit_btn.pack()
+
+        self.message = tkinter.Message(self)
+        self.message.pack()
+
+    def input_handler(self):
+        text = self.text_box.get()
+        self.message['text'] = text + "!!!"
+
 
 def main():
 
